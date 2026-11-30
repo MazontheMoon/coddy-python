@@ -4,6 +4,76 @@
 
 ### November
 
+#### 30 - Fill Complete Crates
+Complete full_crates(items, size). Each crate holds exactly size items. Return how many complete crates can be filled from items. Ignore any leftover items. Items is from 0 to 10000, and size is from 1 to 100.
+```
+def full_crates(items, size):
+    return items // size
+```
+
+
+#### 29 - Americium Decay Simulation
+Create a function named americium_decay that receives initial_atoms and days as its parameters.
+
+The function simulates the decay of americium samples in a laboratory over time. Each day, int(remaining * 0.0005) atoms decay: take 0.05% of the atoms remaining at the start of that day, round that amount down to a whole number, and subtract it.
+
+For example, with 10000 atoms, 5 atoms decay on day 1 (leaving 9995), and int(9995 * 0.0005) = 4 atoms decay on day 2.
+
+Calculate the number of americium atoms remaining after the specified number of days using a loop.
+
+Parameters:
+initial_atoms (int): The initial number of americium atoms in the sample.
+days (int): The number of days to simulate the decay.
+The function returns an integer: the number of americium atoms remaining after the specified number of days.
+
+```
+def americium_decay(initial_atoms, days):
+    remaining_atoms = initial_atoms
+    decay_rate = 0.0005  # 0.05% decay per day
+    
+    for _ in range(days):
+        decayed_atoms = int(remaining_atoms * decay_rate)
+        remaining_atoms -= decayed_atoms
+    
+    return round(remaining_atoms)
+```
+
+
+#### 28 - Build a Greeting
+Complete greeting_label(name). Return Hello, followed by name and then !. Include exactly one space after the comma. Name contains 1-30 English letters. For Ada, return Hello, Ada!.
+```
+def greeting_label(name):
+    return 'Hello, ' + name + '!'
+```
+
+#### 27 - Concert Water Supply Tracker
+Create a function named calculate_water_supplies that receives temperature and num_attendees as its parameters.
+
+This function calculates the number of water bottles needed for attendees at a community concert in the park on a hot summer's day.
+
+Rules:
+Each attendee needs one bottle per FULL 10°C of temperature (temperature // 10, so 25.0 gives 2 and 39.9 gives 3), up to 40°C.
+For temperatures above 40°C, assume a maximum of 4 bottles per attendee.
+For temperatures below 10°C, assume a minimum of 1 bottle per attendee.
+Every 10th attendee gets an extra bottle for wearing a funny hat (so num_attendees // 10 extra bottles in total).
+
+Parameters:
+temperature (float): The current temperature in Celsius at the park.
+num_attendees (int): The number of people attending the concert.
+The function returns an integer representing the total number of water bottles needed for the concert attendees.
+
+```
+def calculate_water_supplies(temperature, num_attendees):
+    bottles_per_attendee = min(max(1, int(temperature) // 10), 4)
+    total_bottles = bottles_per_attendee * num_attendees
+    
+    for i in range(1, num_attendees + 1):
+        if i % 10 == 0:
+            total_bottles += 1
+    
+    return total_bottles
+```
+
 #### 26 - Two Ticket Prices
 ```
 def picnic_bill(adults, children):
