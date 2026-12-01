@@ -2,6 +2,45 @@
 
 ## 2026
 
+### December
+
+#### 1 - Curious Scientist's Specimen Analyzer
+Create a function named analyze_specimen that receives name and weight as its parameters.
+
+The function should analyze a laboratory specimen and return a formatted string with the results.
+
+Follow these steps to analyze the specimen:
+Convert the specimen name to uppercase.
+Calculate the "rarity score" by multiplying the length of the specimen's name by its weight.
+Determine the specimen's category based on its weight:
+If weight is less than 10 grams: "Micro"
+If weight is between 10 and 100 grams (inclusive): "Small"
+If weight is between 101 and 1000 grams (inclusive): "Medium"
+If weight is greater than 1000 grams: "Large"
+Return a formatted string that includes all this information.
+
+Parameters:
+name (str): The name of the specimen.
+weight (int): The observed weight of the specimen in grams.
+The function returns a string formatted as follows: "Specimen: [UPPERCASE_NAME], Weight: [WEIGHT]g, Category: [CATEGORY], Rarity Score: [RARITY_SCORE]"
+
+```
+def analyze_specimen(name, weight):
+    uppercase_name = name.upper()
+    rarity_score = len(name) * weight
+    
+    if weight < 10:
+        category = "Micro"
+    elif 10 <= weight <= 100:
+        category = "Small"
+    elif 101 <= weight <= 1000:
+        category = "Medium"
+    else:
+        category = "Large"
+    
+    result = f"Specimen: {uppercase_name}, Weight: {weight}g, Category: {category}, Rarity Score: {rarity_score}"
+    return result
+```
 ### November
 
 #### 30 - Fill Complete Crates
