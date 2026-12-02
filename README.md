@@ -4,6 +4,24 @@
 
 ### December
 
+#### 2 - Crafting a Love Note
+Create a function named craft_love_note that receives name1, name2, special_date, and term_of_endearment as parameters.
+
+This function crafts a love note using the provided inputs. The note should be formatted as:
+
+"Dearest [name1], Since [special_date], my heart has known only joy. You, my [term_of_endearment], are the light of my life. With every beat, I love you more, [name2]."
+
+Parameters:
+name1 (str): The name of the first person.
+name2 (str): The name of the second person.
+special_date (str): A significant date for the couple.
+term_of_endearment (str): A loving nickname.
+The function returns the formatted love note as a string.
+```
+def craft_love_note(name1, name2, special_date, term_of_endearment):
+    love_note = f"Dearest {name1}, Since {special_date}, my heart has known only joy. You, my {term_of_endearment}, are the light of my life. With every beat, I love you more, {name2}."
+    return love_note
+```
 #### 1 - Curious Scientist's Specimen Analyzer
 Create a function named analyze_specimen that receives name and weight as its parameters.
 
