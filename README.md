@@ -4,6 +4,41 @@
 
 ### December
 
+#### 3 - Butterfly Observation Logger
+Create a function named butterfly_logger that receives species_name, wing_color, body_length, and habitat as its parameters.
+
+The function should combine these inputs to create a formatted log entry for a butterfly observed in a tropical research station.
+
+The function should return a single string that includes all the information in a structured format.
+
+Parameters:
+
+species_name (str): The name of the butterfly species.
+wing_color (str): The color of the butterfly's wings.
+body_length (str): The length of the butterfly's body.
+habitat (str): The habitat where the butterfly was observed.
+The function returns a string containing the formatted log entry.
+
+The log entry should have the following format:
+
+"Butterfly Observation Log:
+Species: [species_name]
+Wing Color: [wing_color]
+Body Length: [body_length]
+Habitat: [habitat]
+---"
+Replace the placeholders in square brackets with the actual input values.
+
+```def butterfly_logger(species_name, wing_color, body_length, habitat):
+    log_entry = f"""Butterfly Observation Log:
+Species: {species_name}
+Wing Color: {wing_color}
+Body Length: {body_length}
+Habitat: {habitat}
+---"""
+    return log_entry
+```
+
 #### 2 - Crafting a Love Note
 Create a function named craft_love_note that receives name1, name2, special_date, and term_of_endearment as parameters.
 
