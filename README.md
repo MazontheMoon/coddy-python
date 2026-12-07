@@ -4,6 +4,63 @@
 
 ### December
 
+#### 7 - Prime Power In Factorial
+Write factorialPower(number, prime). Return the largest exponent e for which prime raised to e divides the factorial of number. Prime is guaranteed to be prime. Return zero when prime exceeds number.
+
+Number is from 0 to 1000000; prime is from 2 to 97. Count every multiple of prime, its square and its higher powers without constructing the factorial.
+```
+def factorialPower(number, prime):
+    total = 0
+    while number:
+        number //= prime
+        total += number
+    return total
+```
+
+#### 6 - Vintage Farm Equipment Display Labels
+
+Write a function create_equipment_label that takes equipment_name, start_number and returns a formatted display label string.
+
+The function creates display labels for vintage farming equipment by incrementing the starting number and formatting it with proper spacing.
+
+Parameters:
+equipment_name (str): The name of the farming equipment
+start_number (int): The starting display number
+Returns: Formatted label string with equipment name and incremented number. Format: "equipment_name - incremented_number"
+
+```
+def create_equipment_label(equipment_name, start_number):
+    incremented_number = start_number + 1
+    return f"{equipment_name} - {incremented_number}"
+```
+
+#### 5 - Office Login String Generator
+Create a function named generate_login_string that receives username and day_of_week as parameters.
+
+This function generates a login string by combining the username and the current day of the week.
+
+Parameters:
+
+username (str): The employee's username.
+day_of_week (str): The current day of the week (e.g., "Monday").
+The function returns a string representing the generated login string.
+```
+def generate_login_string(username, day_of_week):
+    return username + day_of_week
+```
+
+#### 4   Add the Decimal Digits
+Complete digit_sum(number). Return the sum of the decimal digits of number. For 2045, return 11. Number is from 0 to 1000000. Use a loop that removes one digit at a time.
+```
+def digit_sum(number):
+    remaining = number
+    total = 0
+    while remaining > 0:
+        total += remaining % 10
+        remaining = remaining // 10
+    return total
+```
+
 #### 3 - Butterfly Observation Logger
 Create a function named butterfly_logger that receives species_name, wing_color, body_length, and habitat as its parameters.
 
