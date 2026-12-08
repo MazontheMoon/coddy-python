@@ -4,6 +4,16 @@
 
 ### December
 
+#### 8 - Alternate Plus and Minus
+Complete alternating_steps(count). Add the integers from 1 through count, using a plus sign for odd integers and a minus sign for even integers. For count 4, return 1-2+3-4 = -2. Count is from 0 to 100; zero returns zero. Use a loop
+```
+def sigma(n):
+    res = 0
+    for i in range(1, n + 1):
+        res += i
+    return res
+```
+
 #### 7 - Prime Power In Factorial
 Write factorialPower(number, prime). Return the largest exponent e for which prime raised to e divides the factorial of number. Prime is guaranteed to be prime. Return zero when prime exceeds number.
 
