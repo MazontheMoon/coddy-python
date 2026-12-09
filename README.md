@@ -4,6 +4,30 @@
 
 ### December
 
+#### 9 - Fiduciary Fund Calculator
+Create a function named calculate_total_funds that receives account1, account2, account3, account4, and account5 as its parameters.
+
+Shane, a fiduciary, needs to calculate the total amount of money he manages for his clients while applying some special rules based on the properties of the sum.
+
+The function should perform the following steps:
+
+Sum up all the account balances.
+If the sum is a perfect square (like 9, 16, 25, etc.), add 100 to the total as a "square milestone" bonus.
+If the sum is a prime number, subtract 50 from the total as a "prime number fee".
+If the sum is divisible by 7, add 77 to the total as a "lucky seven bonus".
+All three checks use the original sum (before any bonus or fee), and every rule that matches is applied. For example, a sum of 7 is prime and divisible by 7, so the result is 7 - 50 + 77 = 34.
+
+Parameters:
+
+account1 (int): Balance of the first client account.
+account2 (int): Balance of the second client account.
+account3 (int): Balance of the third client account.
+account4 (int): Balance of the fourth client account.
+account5 (int): Balance of the fifth client account.
+The function returns an integer representing the final total after applying all the rules.
+
+Note: A prime number is a number greater than 1 that has no positive divisors other than 1 and itself. A perfect square is an integer that is the square of another 
+
 #### 8 - Alternate Plus and Minus
 Complete alternating_steps(count). Add the integers from 1 through count, using a plus sign for odd integers and a minus sign for even integers. For count 4, return 1-2+3-4 = -2. Count is from 0 to 100; zero returns zero. Use a loop
 ```
