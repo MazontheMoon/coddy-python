@@ -4,6 +4,19 @@
 
 ### December
 
+#### 10 - Keep Volume in Range
+Complete capped_volume(level, change). Apply change to the current volume level. Return 0 if the result is below zero, 100 if it exceeds one hundred, or the result itself otherwise. Level is from 0 to 100; change is from -200 to 200.
+```
+def capped_volume(level, change):
+    result = level + change
+    if result < 0:
+        return 0
+    if result > 100:
+        return 100
+    return result
+
+```
+
 #### 9 - Fiduciary Fund Calculator
 Create a function named calculate_total_funds that receives account1, account2, account3, account4, and account5 as its parameters.
 
