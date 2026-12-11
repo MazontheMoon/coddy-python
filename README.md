@@ -4,6 +4,22 @@
 
 ### December
 
+#### 11 - Floor Quotient Sum
+Write quotientSum(number). Return the sum of floor(number / d) for every integer d from one through number. Floor means rounding down.
+
+Number is from 1 to 1000000. Group consecutive divisors with the same quotient to use O(sqrt(number)) groups instead of a full scan.
+```
+def quotientSum(number):
+    total, left = 0, 1
+    while left <= number:
+        quotient = number // left
+        right = number // quotient
+        total += quotient * (right - left + 1)
+        left = right + 1
+    return total
+
+```
+
 #### 10 - Keep Volume in Range
 Complete capped_volume(level, change). Apply change to the current volume level. Return 0 if the result is below zero, 100 if it exceeds one hundred, or the result itself otherwise. Level is from 0 to 100; change is from -200 to 200.
 ```
