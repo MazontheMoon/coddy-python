@@ -4,6 +4,33 @@
 
 ### December
 
+#### 14 - Cards Left After Dealing
+Complete leftover_cards(cards, players). Deal as many full rounds as possible, giving one card to every player in each round. Return how many cards remain undealt. Cards is from 0 to 1000, and players is from 1 to 20.
+```
+def leftover_cards(cards, players):
+    return cards % players
+```
+
+#### 13 - Premium Plant Label Formatter
+Write a function format_premium_label that takes plant_id, plant_name and returns a formatted label string.
+
+The function creates labels for premium plants only - plants with ID numbers that are perfect squares. For premium plants, format the label as shown below. For non-premium plants, return an empty string.
+
+Parameters:
+plant_id (int): The plant's identification number
+plant_name (str): The name of the plant
+Returns: Formatted label string for premium plants, empty string for others. Format: [ID] - NAME
+
+#### 12 - Factorial Ending Zeros
+Write factorialZeros(number). Return the number of consecutive zero digits at the end of the base-ten representation of the factorial of number. The factorial of zero is one, with no ending zeros.
+
+Number is from 0 to 1000000000. Count factors of five without constructing the factorial. Multiples of twenty-five contribute an extra factor.
+```
+def leftover_cards(cards, players):
+    return cards % players
+```
+
+
 #### 11 - Floor Quotient Sum
 Write quotientSum(number). Return the sum of floor(number / d) for every integer d from one through number. Floor means rounding down.
 
