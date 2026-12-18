@@ -4,6 +4,36 @@
 
 ### December
 
+#### 17 - Range Training Recommendations
+Write a function recommend_supplements that takes a member's skill level (string like "beginner", "intermediate", or "advanced") and their practice frequency (number of sessions per month), then returns a supplement recommendation as a string.
+
+Return "safety course" if they're a beginner with fewer than 4 sessions per month, "advanced techniques" if they're advanced with 8 or more sessions, or "keep practicing" for everyone else.
+```
+def recommend_supplements(skill_level, practice_frequency):
+    if skill_level == "beginner" and practice_frequency < 4:
+        return "safety course"
+    elif skill_level == "advanced" and practice_frequency >= 8:
+        return "advanced techniques"
+    else:
+        return "keep practicing"
+```
+
+#### 15 - Factorial Last Nonzero Digit
+Write lastFactorialDigit(n) to return the last nonzero decimal digit of the factorial of n. Remove trailing zeros before selecting the digit. The factorial of zero is one.
+
+N is an integer from 0 to 1000. Remove factors of two and five from each multiplier, cancel their pairs, and track remaining factors modulo ten.
+
+```
+def lastFactorialDigit(n):
+    twos=fives=0;result=1
+    for value in range(1,n+1):
+        while value%2==0: twos+=1;value//=2
+        while value%5==0: fives+=1;value//=5
+        result=result*value%10
+    for _ in range(twos-fives): result=result*2%10
+    return result
+
+```
 #### 14 - Cards Left After Dealing
 Complete leftover_cards(cards, players). Deal as many full rounds as possible, giving one card to every player in each round. Return how many cards remain undealt. Cards is from 0 to 1000, and players is from 1 to 20.
 ```
