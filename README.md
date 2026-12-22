@@ -4,6 +4,91 @@
 
 ### December
 
+#### 22  - Family Reunion Discount Checker
+Write a function check_reunion_discount that takes age and returns whether the family member qualifies for a special reunion discount.
+
+A family member qualifies for the discount if their age is a perfect square number (like 1, 4, 9, 16, 25, etc.).
+
+Parameters:
+
+age (int): The family member's age
+Returns: Boolean indicating if they qualify for the discount. Format: True or False
+```
+import math
+
+def check_reunion_discount(age):
+    sqrt_age = int(math.sqrt(age))
+    return sqrt_age * sqrt_age == age
+```
+
+#### 21 - Free Shipping Rules
+Complete shipping_fee(total, member). Return a shipping fee of 0 if the customer is a member or the order total is at least 50 coins. Otherwise return 5. Total is from 0 to 1000. Member is 1 for members and 0 otherwise.
+```
+def shipping_fee(total, member):
+    if member == 1 or total >= 50:
+        return 0
+    return 5
+
+```
+
+#### 20 - Special Cleanup Crew Eligibility
+Write a function check_volunteer_eligibility that takes volunteer_id, volunteer_name and returns a boolean indicating if the volunteer meets both eligibility criteria.
+
+The function checks if a volunteer is eligible for the special cleanup crew by verifying their ID is a perfect square and their name contains "clean" (case-insensitive).
+
+Conditions:
+
+The volunteer ID must be a perfect square (like 1, 4, 9, 16, 25, etc.)
+The volunteer name must contain "clean" in any case (Clean, CLEAN, clean, etc.)
+Parameters:
+
+volunteer_id (int): The volunteer's ID number
+volunteer_name (str): The volunteer's name
+Returns: Boolean value - True if both conditions are met, False otherwise. Format: True or False
+```
+import math
+
+def check_volunteer_eligibility(volunteer_id, volunteer_name):
+    # Check if volunteer_id is a perfect square
+    sqrt_id = int(math.sqrt(volunteer_id))
+    is_perfect_square = sqrt_id * sqrt_id == volunteer_id
+    
+    # Check if volunteer_name contains "clean" (case-insensitive)
+    contains_clean = "clean" in volunteer_name.lower()
+    
+    # Return True only if both conditions are met
+    return is_perfect_square and contains_clean
+```
+
+#### 19 - General Store Stock Status
+Write a function stock_status that takes item_name, quantity and returns a stock status message for your general store.
+
+The function checks inventory levels and returns appropriate status messages to help you manage your store's stock.
+
+Conditions:
+
+If quantity is 0: return "out of stock"
+If quantity is 1-5: return "low in stock"
+If quantity is 6 or more: return "in stock"
+
+Parameters:
+
+item_name (str): Name of the store item
+quantity (int): Current stock quantity
+Returns: Stock status message. Format: [item_name] is [status]
+
+```
+def stock_status(item_name, quantity):
+    if quantity == 0:
+        status = "out of stock"
+    elif quantity >= 1 and quantity <= 5:
+        status = "low in stock"
+    else:
+        status = "in stock"
+    
+    return f"{item_name} is {status}"
+```
+
 #### 17 - Range Training Recommendations
 Write a function recommend_supplements that takes a member's skill level (string like "beginner", "intermediate", or "advanced") and their practice frequency (number of sessions per month), then returns a supplement recommendation as a string.
 
