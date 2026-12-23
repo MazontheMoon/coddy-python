@@ -4,6 +4,48 @@
 
 ### December
 
+#### 23 - Calculating Ideal Water Amount for Delicate Plants
+Create a function named calculate_water_amount that receives plant_height and temperature as its parameters.
+
+As a cautious gardener tending to delicate plants in your peaceful backyard, you need to calculate the ideal amount of water for each plant based on its height and the current temperature.
+
+Follow these rules to calculate the water amount:
+
+Base water amount: 50 ml per 10 cm of plant height
+Temperature adjustment:
+If temperature is below 20°C: reduce water by 10%
+If temperature is above 30°C: increase water by 20%
+For temperatures between 20°C and 30°C (inclusive): no adjustment
+Minimum water amount: 10 ml
+Maximum water amount: 200 ml
+Round down the final result to the nearest whole number.
+
+Parameters:
+
+plant_height (float): The height of the plant in centimeters.
+temperature (float): The current temperature in Celsius.
+The function returns an integer representing the ideal amount of water in milliliters.
+```
+def calculate_water_amount(plant_height, temperature):
+    # Calculate base water amount
+    base_water = (plant_height / 10) * 50
+    
+    # Apply temperature adjustment
+    if temperature < 20:
+        water_amount = base_water * 0.9  # Reduce by 10%
+    elif temperature > 30:
+        water_amount = base_water * 1.2  # Increase by 20%
+    else:
+        water_amount = base_water  # No adjustment
+    
+    # Apply minimum and maximum limits
+    water_amount = max(10, min(200, water_amount))
+    
+    # Round down to the nearest whole number
+    return int(water_amount)
+
+```
+
 #### 22  - Family Reunion Discount Checker
 Write a function check_reunion_discount that takes age and returns whether the family member qualifies for a special reunion discount.
 
