@@ -4,6 +4,140 @@
 
 ### December
 
+#### 28 - Community Support Eligibility Checker
+Write a function check_support_eligibility that takes income_status, contribution_history and returns a support eligibility message.
+
+The function determines if a community member qualifies for support services by checking their income level and contribution history.
+
+Conditions:
+
+If income contains "low" AND contribution contains "yes": return "Eligible for full support"
+If income contains "low" AND contribution contains "no": return "Eligible for basic support"
+Otherwise: return "Not eligible for support"
+Parameters:
+
+income_status (str): Description of member's income level
+contribution_history (str): Description of member's contribution record
+Returns: Support eligibility message as a string. Format: "Eligible for full support", "Eligible for basic support", or "Not eligible for support"
+```
+def check_support_eligibility(income_status, contribution_history):
+    if "low" in income_status and "yes" in contribution_history:
+        return "Eligible for full support"
+    elif "low" in income_status and "no" in contribution_history:
+        return "Eligible for basic support"
+    else:
+        return "Not eligible for support"
+```
+
+#### 27 - Potluck Contribution Calculator
+Create a function named potluck_contribution that receives dish_name and guest_count as parameters.
+
+This function calculates the total number of servings for a dish at a potluck lunch based on the dish name and the number of guests bringing that dish.
+
+The number of servings is determined by multiplying the number of characters in the dish name (spaces included) by the number of guests bringing the dish. If the last character of the dish name is a lowercase e, the number of servings is reduced by 1 per guest.
+
+For example:
+
+If the dish name is "Salad" and 3 guests are bringing it, the total servings would be 5 (characters in "Salad") * 3 (guests) = 15 servings.
+If the dish name is "Cake" and 2 guests are bringing it, the total servings would be (4 (characters in "Cake") - 1 (because it ends with 'e')) * 2 (guests) = 6 servings.
+If the dish name is "Fruit Salad" and 5 guests are bringing it, the total servings would be 11 (characters in "Fruit Salad", the space counts) * 5 (guests) = 55 servings.
+Parameters:
+
+dish_name (str): The name of the dish being brought to the potluck.
+guest_count (int): The number of guests bringing the dish.
+The function returns an integer representing the total number of servings for the given dish.
+```
+def potluck_contribution(dish_name, guest_count):
+    servings_per_guest = len(dish_name)
+    if dish_name.endswith('e'):
+        servings_per_guest -= 1
+    total_servings = servings_per_guest * guest_count
+    return total_servings
+```
+#### 26 - Microorganism Classification
+Create a function named classify_microorganism that receives shape and movement as its parameters.
+
+Your task is to classify microscopic organisms based on their observed shape and movement pattern in a laboratory setting.
+
+Use the following classification criteria:
+
+If the shape is "round" and the movement is "stationary", classify as "Coccus bacteria"
+If the shape is "rod" and the movement is "swimming", classify as "Bacillus bacteria"
+If the shape is "spiral" and the movement is "corkscrew", classify as "Spirochete bacteria"
+If the shape is "oval" and the movement is "gliding", classify as "Protozoa"
+If the combination doesn't match any of these criteria, classify as "Unknown microorganism".
+
+Parameters:
+
+shape (str): The observed shape of the microorganism (e.g., "round", "rod", "spiral", "oval")
+movement (str): The observed movement pattern of the microorganism (e.g., "stationary", "swimming", "corkscrew", "gliding")
+The function returns a string representing the classification of the microorganism.
+```
+def classify_microorganism(shape, movement):
+    if shape == "round" and movement == "stationary":
+        return "Coccus bacteria"
+    elif shape == "rod" and movement == "swimming":
+        return "Bacillus bacteria"
+    elif shape == "spiral" and movement == "corkscrew":
+        return "Spirochete bacteria"
+    elif shape == "oval" and movement == "gliding":
+        return "Protozoa"
+    else:
+        return "Unknown microorganism"
+```
+
+#### 25 - Animal Name Match
+Create a function named animal_match that receives animal_name and guess as its parameters.
+
+This function aims to determine if the guessed animal name matches the actual animal name encountered in the forest.
+
+Imagine you are playing a game in the forest where you try to guess the names of the animals you see. The function animal_match takes in two strings: animal_name representing the actual name of the animal, and guess representing your guess of the animal's name.
+
+The function should compare the two strings and return True if your guess exactly matches the animal's name, considering case sensitivity. If your guess differs from the animal's name in any way, including case differences, the function should return False.
+
+For example:
+
+If animal_name is "Deer" and guess is "Deer", the function should return True since the guess matches the animal's name exactly.
+If animal_name is "rabbit" and guess is "Rabbit", the function should return False because the case of the guess differs from the actual animal's name.
+Your task is to implement the animal_match function to correctly compare the animal's name and the guess, and return the appropriate boolean value.
+
+Parameters:
+
+animal_name (str): The actual name of the animal encountered in the forest.
+guess (str): Your guess of the animal's name.
+The function returns a boolean value, either True if the guess matches the animal's name exactly, or False otherwise.
+```
+def animal_match(animal_name: str, guess: str) -> bool:
+    return animal_name == guess
+```
+
+#### 24 - Garden Plot Watering Check
+Write a function check_watering_needs that takes moisture_level, plant_type and returns a watering status message.
+
+The function determines if a garden plot needs watering based on soil moisture and whether the plant is Hungarian grass or other plants.
+
+Conditions:
+
+Hungarian grass needs watering when moisture is below 30
+Other plants need watering when moisture is below 50
+Parameters:
+
+moisture_level (int): Current soil moisture percentage (0-100)
+plant_type (str): Type of plant ("hungarian_grass" or any other plant name)
+Returns: Watering status message. Format: "Water needed" or "No watering needed"
+```
+def check_watering_needs(moisture_level, plant_type):
+    if plant_type == "hungarian_grass":
+        if moisture_level < 30:
+            return "Water needed"
+        else:
+            return "No watering needed"
+    else:
+        if moisture_level < 50:
+            return "Water needed"
+        else:
+            return "No watering needed"
+```
 #### 23 - Calculating Ideal Water Amount for Delicate Plants
 Create a function named calculate_water_amount that receives plant_height and temperature as its parameters.
 
