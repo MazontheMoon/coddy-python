@@ -4,6 +4,54 @@
 
 ### December
 
+#### 29 - Vintage Furniture Moving Labels
+Write a function generate_moving_label that takes weight, fragility, room and returns a formatted moving label string.
+
+The function analyzes vintage furniture items and creates detailed moving labels with handling instructions and priority codes.
+
+Logic:
+Determine weight category: light (≤20), medium (21-50), heavy (>50)
+Calculate priority code: heavy+fragile=1, heavy+non-fragile=2, medium+fragile=3, medium+non-fragile=4, light+fragile=5, light+non-fragile=6
+Add fragility warning for fragile items (fragility ≥ 7)
+Format label with weight category, fragility status, room destination, and priority
+
+Parameters:
+weight (int): Item weight in pounds
+fragility (int): Fragility score from 1-10 (10 = extremely fragile)
+room (str): Destination room name
+Returns: Formatted label string. Format: WEIGHT: [category] | FRAGILE: [YES/NO] | ROOM: [room] | PRIORITY: [code] [HANDLE WITH EXTREME CARE!] (only if fragile)
+```
+def generate_moving_label(weight, fragility, room):
+    # Determine weight category
+    if weight <= 20:
+        weight_category = "LIGHT"
+    elif weight <= 50:
+        weight_category = "MEDIUM"
+    else:
+        weight_category = "HEAVY"
+    
+    # Determine if fragile
+    is_fragile = fragility >= 7
+    fragile_status = "YES" if is_fragile else "NO"
+    
+    # Calculate priority code
+    if weight_category == "HEAVY":
+        priority = 1 if is_fragile else 2
+    elif weight_category == "MEDIUM":
+        priority = 3 if is_fragile else 4
+    else:  # LIGHT
+        priority = 5 if is_fragile else 6
+    
+    # Format the label
+    label = f"WEIGHT: {weight_category} | FRAGILE: {fragile_status} | ROOM: {room} | PRIORITY: {priority}"
+    
+    # Add fragility warning if fragile
+    if is_fragile:
+        label += "\nHANDLE WITH EXTREME CARE!"
+    
+    return label
+```
+
 #### 28 - Community Support Eligibility Checker
 Write a function check_support_eligibility that takes income_status, contribution_history and returns a support eligibility message.
 
