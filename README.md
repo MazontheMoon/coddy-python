@@ -4,6 +4,25 @@
 
 ### December
 
+#### 30 - Curious Dog's Doghouse Adventure
+Create a function named explore_doghouse that receives areas and energy as its parameters.
+
+The function simulates a curious dog exploring an old, weathered doghouse in a backyard garden. The dog will explore each area of the doghouse, finding treats and toys, until it either runs out of energy, explores all areas, or finds a special treasure.
+
+Here's how the exploration works. Areas are numbered from 1 to areas and visited in order. Before entering each area, the dog stops exploring if its energy is 0 or less.
+
+If the area number is divisible by 3, the dog finds a treat and gains 2 energy points.
+If the area number is divisible by 5, the dog finds a toy and loses 1 energy point.
+If the area number is divisible by both 3 and 5, the dog finds a special treasure and immediately stops exploring. This check comes first, and the treasure also counts as an interesting item.
+If the area number is not divisible by 3 or 5, the dog continues to the next area.
+Use break and continue statements to control the flow of the exploration based on these conditions.
+
+Parameters:
+
+areas (int): The number of areas in the doghouse to explore.
+energy (int): The dog's initial energy level.
+The function returns an integer: the number of interesting items (treats, toys and the special treasure) the dog found during the exploration. For example, explore_doghouse(15, 10) returns 7 (areas 3, 5, 6, 9, 10, 12 and the treasure at 15).
+
 #### 29 - Vintage Furniture Moving Labels
 Write a function generate_moving_label that takes weight, fragility, room and returns a formatted moving label string.
 
